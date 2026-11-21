@@ -417,12 +417,9 @@
 		guessBox?.clear();
 		note = 'Not that one. Longer clip unlocked.';
 
-		if (attemptInfos.length >= maxTries) {
-			finish(false);
-		} else {
-			pause();
-			position = 0;
-		}
+		if (attemptInfos.length >= maxTries) finish(false);
+		// same as a skip: the longer clip plays right away
+		else if (!playing && !buffering) play(true);
 	}
 
 	function finish(didWin: boolean) {
