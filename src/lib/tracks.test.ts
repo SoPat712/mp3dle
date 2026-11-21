@@ -6,6 +6,7 @@ import {
 	getGuessTracks,
 	getPracticeTrack,
 	getWidgetSrc,
+	matchTracks,
 	normalizeTrackTitle,
 	type Track
 } from '#lib/tracks.js';
@@ -16,6 +17,53 @@ const track = (title: string, slug: string): Track => ({
 	slug,
 	artist: 'Test Artist',
 	url: `https://soundcloud.com/test-artist/${slug}`
+});
+
+describe('track matching', () => {
+	it('ranks title starts and words ahead of other substrings', () => {
+		const christmas = track('Christmas Must Be Something More', 'christmas');
+		const comeBack = track('Come Back...Be Here', 'come-back');
+		const cruelSummer = track('Cruel Summer', 'cruel-summer');
+		const dontBlameMe = track("Don't Blame Me", 'dont-blame-me');
+		const me = track('ME! (feat. Brendon Urie of Panic! At The Disco)', 'me');
+
+		expect(matchTracks([christmas, comeBack, cruelSummer, dontBlameMe, me], 'me')).toEqual([
+			me,
+			dontBlameMe,
+			christmas,
+			comeBack,
+			cruelSummer
+		]);
+	});
+
+	it('ranks exact matches ahead of prefixes', () => {
+		const prefix = track('Me Again', 'me-again');
+		const exact = track('Me', 'me');
+
+		expect(matchTracks([prefix, exact], 'me')).toEqual([exact, prefix]);
+	});
+
+	it('ranks word starts ahead of mid-word substrings', () => {
+		const wordStart = track("Don't Blame Me", 'dont-blame-me');
+		const midWord = track('The Unblamed Song', 'unblamed');
+
+		expect(matchTracks([midWord, wordStart], 'blame')).toEqual([wordStart, midWord]);
+	});
+
+	it('keeps input order within tiers and returns every match', () => {
+		const prefixZ = track('Me Z', 'me-z');
+		const prefixA = track('Me A', 'me-a');
+		const substringZ = track('Some Me Z', 'some-me-z');
+		const substringA = track('Some Me A', 'some-me-a');
+
+		expect(matchTracks([prefixZ, prefixA, substringZ, substringA], 'me')).toEqual([
+			prefixZ,
+			prefixA,
+			substringZ,
+			substringA
+		]);
+		expect(matchTracks([prefixZ, prefixA, substringZ, substringA], '')).toEqual([]);
+	});
 });
 
 describe('widget source', () => {

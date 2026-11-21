@@ -153,3 +153,19 @@ export function normalizeTrackTitle(title: string) {
 		.trim()
 		.toLowerCase();
 }
+
+// every title containing the search, best first: exact, then starts with it, then a word
+// starts with it, then anywhere else. tracks keep their order inside each group
+export function matchTracks(tracks: Track[], search: string) {
+	if (!search) return [];
+	const groups: Track[][] = [[], [], [], []];
+	for (const track of tracks) {
+		const title = normalizeTrackTitle(track.title);
+		if (!title.includes(search)) continue;
+		if (title === search) groups[0].push(track);
+		else if (title.startsWith(search)) groups[1].push(track);
+		else if (title.includes(` ${search}`)) groups[2].push(track);
+		else groups[3].push(track);
+	}
+	return groups.flat();
+}

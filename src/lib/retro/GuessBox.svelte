@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { normalizeTrackTitle, type Track } from '#lib/tracks.js';
+	import { matchTracks, normalizeTrackTitle, type Track } from '#lib/tracks.js';
 
 	export let tracks: Track[];
 	export let onEnter: () => void;
@@ -17,11 +17,14 @@
 	$: search = normalizeTrackTitle(text);
 	$: picked =
 		clicked ?? tracks.find((track) => normalizeTrackTitle(track.title) === search) ?? null;
-	$: suggestions =
-		text && !clicked && open
-			? tracks.filter((track) => normalizeTrackTitle(track.title).includes(search)).slice(0, 6)
-			: [];
+	$: suggestions = text && !clicked && open ? matchTracks(tracks, search) : [];
+	// new results start from the top. a function so scrolling the list itself doesn't rerun this
+	$: scrollToTop(suggestions);
 	$: if (active >= suggestions.length) active = -1;
+
+	function scrollToTop(_: Track[]) {
+		if (list) list.scrollTop = 0;
+	}
 
 	export function clear() {
 		text = '';
