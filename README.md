@@ -1,111 +1,92 @@
+<div align="center">
+
+<img src="static/favicon.svg" width="96" alt="">
+
 # mp3dle
 
-A daily guess-the-song game for any SoundCloud artist. Search for a public artist, choose the
-correct profile, and play a daily song drawn from that artist's cleaned public catalog. It looks like an old desktop:
-the game is a player app in a window, with a Start menu, readme and stats. On phones the player
-fills the screen.
+**A daily guess-the-song game for any SoundCloud artist.**
 
-![Maisie Peters in the mp3dle player on try 3, with her stats and favorite artists on the desktop](docs/screenshots/desktop.png)
+[Play it at mp3dle.joshpatra.me](https://mp3dle.joshpatra.me)
 
-## What it does
+[![CI](https://github.com/SoPat712/mp3dle/actions/workflows/ci.yml/badge.svg)](https://github.com/SoPat712/mp3dle/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-0e6f9f)](LICENSE)
 
-- Searches public SoundCloud artist profiles without requiring users to paste profile slugs.
-- Shows usernames, profile handles, upload counts, follower counts, and avatars to disambiguate
-  similarly named accounts.
-- Imports every public, streamable track of at least 17 seconds from the selected profile.
-- Removes tracks with bracketed qualifiers for alternate recordings, mixes, demos, live
-  performances, commentary, interviews, previews, covers, and similar extras, including
-  acoustic, instrumental, karaoke, sped-up, slowed, and remastered versions.
-- Also removes tracks whose title suffix starts with labels such as acoustic, remix, edit,
-  version, demo, live, mix, commentary, voice memo, track by track, or interview after a hyphen,
-  en dash, em dash, or colon. `(Taylor's Version)` and `[Taylor's Version]` are ignored before
-  filtering, so those re-recordings stay in.
-- Collapses duplicate normalized titles and prefers a clean, unsuffixed SoundCloud slug.
-- Also drops bracketed or dashed variants when the plain title is present,
-  such as `Soft (Unlocked)` next to `Soft` (part numbers excepted), and live-session uploads
-  such as COLORS shows and Tiny Desk.
-- Offers another practice song after every completed round without changing the daily result,
-  statistics, or streak.
-- Lets you star artists to keep them on the desktop (or in the Start menu on a phone).
-- Cycles Auto, Light, and Dark through the Start menu's Display item; Auto follows the system's
-  light/dark setting.
-- Keeps game progress, per-artist statistics, favorites, theme, and volume in the browser only.
-- Uses SoundCloud's official widget for playback.
+</div>
 
-## Screenshots
+![The mp3dle player on try 3 of a Maisie Peters daily song, with her stats and favorite artists on the desktop](docs/screenshots/desktop.png)
 
-Track and follower counts distinguish FLO (@flolikethis) from FloFilz, MorFlo Records and Auntie Flo in a search for "flo".
+Pick an artist and you get one of their songs, one second of it to start. You have six tries, and every wrong guess or
+skip gets you a longer clip, up to 16 seconds. There's a new song every day at midnight your time, and everyone playing
+that artist gets the same one.
 
-![Find Artist search for flo, showing FLO and similarly named profiles with track and follower counts](docs/screenshots/find-artist.png)
+It looks like an old desktop because music players used to be fun! The game is a player app in a window, with a Start
+menu, a readme and a stats spreadsheet. On a phone the player fills the screen.
 
-Rex Orange County's "Pluto Projector" is solved on the second try in a dark-mode practice round that does not count toward stats.
+## What you can do
 
-![Rex Orange County practice round for Pluto Projector, solved on try 2 in dark mode](docs/screenshots/solved-dark.png)
+- Play almost any public SoundCloud artist. Search shows upload and follower counts, so you can tell which FLO is the
+  real one
+- Keep going after the daily song with practice rounds, which don't touch your stats or streak
+- Star artists to keep them on the desktop, or in the Start menu on a phone
+- See your streak and guess distribution for each artist, and share your result
+- Switch between light and dark, or let it follow your system
 
-The Start menu lists Maisie Peters, Taylor Swift, Rex Orange County, FLO and ADÉLA with remove buttons, plus the Display setting.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/find-artist.png" alt="Searching for flo, with FLO and similarly named profiles and their track and follower counts"></td>
+    <td width="50%"><img src="docs/screenshots/solved-dark.png" alt="A Rex Orange County practice round solved on the second try, in dark mode"></td>
+  </tr>
+</table>
 
-![Dark-mode Start menu with five favorite artists, a remove button beside each, and the Display setting](docs/screenshots/start-menu-dark.png)
+<p align="center">
+  <img src="docs/screenshots/phone-light.png" width="32%" alt="An ADÉLA daily song on a phone in light mode">
+  <img src="docs/screenshots/phone-dark.png" width="32%" alt="A solved FLO practice round on a phone in dark mode">
+</p>
 
-The phone player fills the screen, with ADÉLA's daily round on the left and a solved FLO practice round on the right.
+## Which songs are in it
 
-<p><img src="docs/screenshots/phone-light.png" width="300" alt="ADÉLA's daily song after one wrong guess in light mode, with Start, Player, Stats and Help on the phone taskbar"> <img src="docs/screenshots/phone-dark.png" width="300" alt="FLO practice round solved on the second try in dark mode, with Start, Player, Stats and Help on the phone taskbar"></p>
+Every public track on the artist's own profile that's at least 17 seconds long, minus the ones that wouldn't be fair:
+remixes, live and acoustic versions, instrumentals, sped-up and slowed edits, covers, snippets, interviews,
+commentary, and full mixtapes. Features stay in, and so does Taylor's Version. If a song was uploaded twice, it only counts once.
 
-## Privacy and limitations
+It works from titles, so to be entirely honest, something odd gets through now and then. If you get a daily "song" that
+isn't one, please [open an issue](https://github.com/SoPat712/mp3dle/issues) with the artist and the title!
 
-This app has no accounts, analytics, advertising identifiers, or application database. Netlify
-serves and temporarily caches the search/catalog API responses. The browser contacts SoundCloud
-through the app's server routes for artist metadata and through the SoundCloud widget for audio.
+Playback is SoundCloud's own player. Some artists only allow a 30 second preview there, and some songs won't play in
+every browser. I can't do much about either one, unfortunately.
 
-The credential-free discovery path reads the temporary web client identifier present in
-SoundCloud's public pages. That interface is not a documented public API contract and may change.
-Failures are returned visibly; the app never replaces a catalog with malformed or empty data.
+## Privacy
 
-Only tracks uploaded by the selected profile are included. Reposts, likes, playlists, private
-tracks, blocked tracks, and clips shorter than 17 seconds are excluded.
+There are no accounts, analytics or ads. Your games, stats and favorites stay in your browser, and you can clear them
+from the About window. Artist searches go through this site's server to SoundCloud, and the audio comes from SoundCloud
+directly, so its own privacy policy applies to the player.
 
-## Run locally
+## Running it yourself
 
-Requirements: Node.js 24+ (see `.nvmrc`) and npm 10+.
+You'll need Node 24 or later. There are no API keys to set up.
 
 ```bash
+git clone https://github.com/SoPat712/mp3dle.git
+cd mp3dle
 npm install
 npm run dev -- --open
 ```
 
-## Validate
+To host your own, connect the repository to Netlify; `netlify.toml` has the build settings. One warning: mp3dle reads
+the same public data SoundCloud's website uses, which isn't a documented API, so it could break if they change it.
 
-```bash
-npm run check
-npm run lint
-npm test
-npm run build
-```
+## Contributing
 
-## Deploy to Netlify
+Bug reports, ideas and pull requests are all welcome. [AGENTS.md](AGENTS.md) has the code layout, the checks to run and
+the things that are easy to break. For a security problem, please follow [SECURITY.md](SECURITY.md) instead of opening
+an issue.
 
-Connect the repository to Netlify and deploy. `netlify.toml` supplies the build command and the
-SvelteKit Netlify adapter creates the API functions automatically. No SoundCloud API key or
-environment variables are required.
+## Support
 
-## Catalog filtering
+mp3dle is free and open source. If you enjoy it and want to help out, there's
+[Ko-fi](https://ko-fi.com/joshpatra), [Buy Me a Coffee](https://buymeacoffee.com/treeman183) and
+[GitHub Sponsors](https://github.com/sponsors/SoPat712). Thank you!
 
-The shared rules live in `src/lib/tracks.ts`. To support project-specific curation later, add or
-remove qualifier terms in `ALTERNATE_VERSION`. Parenthetical collaborations such as
-`(feat. Artist)` are retained, and ordinary song titles such as `Live Forever` are not treated as
-alternate versions.
+## License
 
-## Structure
-
-```text
-src/lib/Mp3dleGame.svelte          The player: daily and practice rounds, playback, sharing
-src/lib/retro/Desktop.svelte        Desktop, windows, taskbar, Start menu and favorites
-src/lib/retro/FindArtist.svelte     Artist search and profile selection
-src/lib/retro/                      The other windows and shared widgets
-src/lib/game-state.ts               Saved games and stats
-src/lib/server/soundcloud.ts        Public artist search and catalog import
-src/lib/tracks.ts                   Catalog filtering and daily selection
-src/routes/api/soundcloud/artists   Artist search endpoint
-src/routes/api/soundcloud/catalog   Per-artist catalog endpoint
-```
-
-Licensed under GPL-3.0.
+[GPL-3.0](LICENSE). mp3dle isn't part of SoundCloud, and the songs and artwork belong to their owners.
