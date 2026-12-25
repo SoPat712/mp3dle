@@ -420,6 +420,23 @@ describe('variant and live-session cleanup', () => {
 		expect(filterCatalogTracks([track(title, 'song')])).toEqual([]);
 	});
 
+	it.each([
+		"SoundCloud ‘Selected By’ x Women's History Month Intro",
+		"SoundCloud 'Selected By' Intro",
+		'Selected By: Artist (SoundCloud)'
+	])('removes the spoken playlist promo %s', (title) => {
+		expect(filterCatalogTracks([track(title, 'promo')])).toEqual([]);
+	});
+
+	it('keeps songs that only mention soundcloud, selected or intro', () => {
+		const catalog = [
+			track('SoundCloud', 'soundcloud'),
+			track('Selected', 'selected'),
+			track('Intro', 'intro')
+		];
+		expect(filterCatalogTracks(catalog)).toEqual(catalog);
+	});
+
 	it('keeps ordinary colors and colours titles', () => {
 		const catalog = [track('Colors', 'colors'), track('Colours', 'colours')];
 		expect(filterCatalogTracks(catalog)).toEqual(catalog);
