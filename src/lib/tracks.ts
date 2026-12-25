@@ -43,6 +43,10 @@ const PART_NUMBER = /^(?:part|pt)\s+(?:\d+|[ivxlcdm]+)\b/i;
 const LIVE_SESSION = /\b(?:colou?rs\s+show|tiny\s+desk)\b/i;
 // spoken intros artists record for soundcloud's "selected by" playlists, not songs
 const PLAYLIST_PROMO = /^(?=.*\bsoundcloud\b).*\bselected\s+by\b/i;
+// "song name remix with someone" without brackets. a title that starts with remix is its own song
+const PLAIN_REMIX = /^(?!the\s+remix\b).*\S\s+remix\b/i;
+// a whole mixtape uploaded as one track
+const FULL_MIXTAPE = /\S\s+the\s+mixtape\b/i;
 
 export function getLocalDateKey(date = new Date()) {
 	const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -109,11 +113,13 @@ function stripArtistPrefix(track: Track) {
 }
 
 function isNotOriginalSong(title: string) {
-	return ALTERNATE_VERSION.test(title) || LIVE_SESSION.test(title) || PLAYLIST_PROMO.test(title);
+	return [ALTERNATE_VERSION, LIVE_SESSION, PLAYLIST_PROMO, PLAIN_REMIX, FULL_MIXTAPE].some((rule) =>
+		rule.test(title)
+	);
 }
 
-// drops alternate versions, variants with plain titles, live sessions and playlist promos, then
-// dedupes titles
+// drops alternate versions, variants with plain titles, live sessions, promos and mixtapes,
+// then dedupes titles
 export function filterCatalogTracks<T extends Track>(catalog: T[]): T[] {
 	const plainTitles = new Set<string>();
 	for (const track of catalog) {

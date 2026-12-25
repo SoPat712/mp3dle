@@ -437,6 +437,24 @@ describe('variant and live-session cleanup', () => {
 		expect(filterCatalogTracks(catalog)).toEqual(catalog);
 	});
 
+	it.each([
+		'Von dutch a. g. cook remix featuring addison rae',
+		'The von dutch remix with addison rae and a.g. cook',
+		'Artist - COLD NITES REMIX //HOW TO DRESS WELL',
+		'HEARTBREAKS AND EARTHQUAKES - THE MIXTAPE',
+		'I LIKE BOYS WHO CRY... THE MIXTAPE <3'
+	])('removes the unbracketed remix or full mixtape %s', (title) => {
+		expect(filterCatalogTracks([track(title, 'song')])).toEqual([]);
+	});
+
+	it.each(['Remix', 'Remix To Ignition', 'The Remix', 'Mixtape', 'Mixtape Love'])(
+		'keeps the song title %s',
+		(title) => {
+			const song = track(title, 'song');
+			expect(filterCatalogTracks([song])).toEqual([song]);
+		}
+	);
+
 	it('keeps ordinary colors and colours titles', () => {
 		const catalog = [track('Colors', 'colors'), track('Colours', 'colours')];
 		expect(filterCatalogTracks(catalog)).toEqual(catalog);
