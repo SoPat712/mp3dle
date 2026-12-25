@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 # Local dev counter fallback
 .data
 
+# Only the documentation listed here belongs to the repository
+/docs/*
+!/docs/screenshots/
